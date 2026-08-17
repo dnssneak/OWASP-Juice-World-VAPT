@@ -131,7 +131,7 @@ The application was accessed through:
 
 &#x09;**http://127.0.0.1:3000**
 
-![OWASP Juice Shop Application Interface](./1.jpeg)
+![OWASP Juice Shop Application Interface](./assets/1.jpg)
 
 ### 
 
@@ -165,7 +165,7 @@ A targeted Nmap scan was performed against the authorized local service:
 
 Burp Suite was used to observe HTTP traffic between the browser and Juice Shop. The Burp Suite embedded browser was used to access the application. HTTP history was reviewed to identify endpoints and parameters. Burp Suite Repeater was used to reproduce and safely modify individual requests during validation.
 
-![Burp Suite Traffic Interception](./2.jpeg)
+![Burp Suite Traffic Interception](./assets/2.jpg)
 
 
 
@@ -218,7 +218,7 @@ Each finding was validated by observing normal behavior, performing a controlled
 The application was accessed locally through the browser and its HTTP traffic was inspected through Burp Suite. During initial browsing, application endpoints including authentication,
 product, challenge, translation, administrative API, and basket functionality were observed.
 
-![Application Endpoints Interception](./3.jpeg)
+![Application Endpoints Interception](./assets/3.jpg)
 
 The login endpoint was identified as:
 
@@ -228,7 +228,7 @@ The basket functionality was identified through requests such as:
 
 &#x09;**GET /rest/basket/6**
 
-![HTTP History Log Endpoint Identification](./6.jpeg)
+![HTTP History Log Endpoint Identification](./assets/6.jpg)
 
 The exposed FTP directory was identified at:
 
@@ -284,11 +284,11 @@ The normal login request body was equivalent to:
 
 &#x09;**{"email":"test@example.com","password":"test123"}**
 
-![Normal Login Request Construction](./7.jpeg)
+![Normal Login Request Construction](./assets/7.jpg)
 
 Observing normal behavior returned a 401 Unauthorized response:
 
-![Baseline Failed Login Response (401 Unauthorized)](./8.jpeg)
+![Baseline Failed Login Response (401 Unauthorized)](./assets/8.jpg)
 
 #### 
 
@@ -300,7 +300,7 @@ The manipulated request returned:
 
 The response included an authentication token. Juice Shop also reported that the Login Admin challenge had been successfully solved.
 
-![SQL Injection Authentication Bypass Evidence](./9.jpeg)
+![SQL Injection Authentication Bypass Evidence](./assets/9.jpg)
 
 #### 
 
@@ -355,7 +355,7 @@ The browser executed the JavaScript and displayed an alert containing:
 
 Juice Shop also reported that the DOM XSS challenge had been successfully solved.
 
-![DOM XSS Challenge Solved Notification](./10.jpeg)
+![DOM XSS Challenge Solved Notification](./assets/10.jpg)
 
 #### 
 
@@ -404,7 +404,7 @@ The authenticated user's basket was observed as:
 
 &#x09;**GET /rest/basket/6**
 
-![Legitimate Basket Request](./4.jpeg)
+![Legitimate Basket Request](./assets/4.jpg)
 
 The request was then changed to:
 
@@ -428,7 +428,7 @@ and:
 
 This demonstrated unauthorized access to another basket.
 
-![IDOR Broken Access Control Evidence](./5.jpeg)
+![IDOR Broken Access Control Evidence](./assets/5.jpg)
 
 
 
@@ -471,7 +471,7 @@ The application exposed an FTP style directory through:
 
 The directory listing revealed multiple files, including a confidential acquisition document.
 
-![Exposed FTP Directory Listing](./11.jpeg)
+![Exposed FTP Directory Listing](./assets/11.jpg)
 
 #### 
 
@@ -492,7 +492,7 @@ The directory exposed files including:
 The acquisitions document was directly accessible without authentication
 and contained a warning identifying the document as confidential.
 
-![Confidential Acquisitions Document Exposure](./12.jpeg)
+![Confidential Acquisitions Document Exposure](./assets/12.jpg)
 
 #### 
 
@@ -663,7 +663,7 @@ The reset request contained values equivalent to:
 
 &#x09;**"repeat": "123456"**
 
-![Password Reset Request Construction](./13.jpeg)
+![Password Reset Request Construction](./assets/13.jpg)
 
 #### 
 
@@ -675,9 +675,9 @@ The password reset request returned:
 
 The response returned the user's account information and showed an updated account timestamp. The response also contained a password hash. The hash is intentionally excluded from this report and must be redacted from any screenshots or public repositories.
 
-![Successful Password Reset Response Evidence](./14.jpeg)
+![Successful Password Reset Response Evidence](./assets/14.jpg)
 
-![Reset Jim Password Challenge Solved Notification](./15.jpeg)
+![Reset Jim Password Challenge Solved Notification](./assets/15.jpg)
 
 #### 
 

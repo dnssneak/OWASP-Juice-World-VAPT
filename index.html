@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Juice Shop VAPT Assessment Report</title>
+<style>
+:root{--bg:#070b12;--panel:#0d1420;--panel2:#111b2a;--text:#e5edf6;--muted:#93a4b8;--line:#223149;--accent:#38bdf8;--accent2:#22d3ee;--critical:#ef4444;--high:#f97316;--medium:#eab308;--low:#38bdf8;--ok:#22c55e;--shadow:0 18px 50px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top left,#0d1b2e 0,#070b12 42rem);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.layout{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:28px 22px;border-right:1px solid var(--line);background:rgba(7,11,18,.88);backdrop-filter:blur(10px);overflow:auto}.brand{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}.side-title{font-weight:700;margin-bottom:22px}.nav a{display:block;padding:9px 10px;margin:3px 0;border-radius:9px;color:var(--muted);font-size:.94rem;border:1px solid transparent}.nav a:hover{color:var(--text);background:#101b2b}.nav a.active{color:#eaf6ff;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35)}.main{min-width:0}.cover{padding:64px clamp(22px,5vw,72px) 42px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(34,211,238,.03) 38%,transparent 70%)}.eyebrow{color:var(--accent);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700}.cover h1{font-size:clamp(2rem,4.7vw,4.4rem);line-height:1.02;margin:14px 0 12px;letter-spacing:-.04em}.cover p{max-width:900px;color:var(--muted);font-size:1.05rem}.cover-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}.stat{background:rgba(13,20,32,.72);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.stat span{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;margin-top:6px;font-size:1.05rem}.content{padding:34px clamp(22px,5vw,72px) 90px;max-width:1280px}.section{margin:0 0 54px;scroll-margin-top:24px}.section h2{font-size:clamp(1.55rem,2.4vw,2.2rem);margin:0 0 16px;letter-spacing:-.02em}.section h3{margin:24px 0 10px}.lead{color:var(--muted);max-width:980px}.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card,.callout{background:linear-gradient(180deg,rgba(17,27,42,.86),rgba(13,20,32,.86));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.callout{border-left:3px solid var(--accent)}.muted{color:var(--muted)}.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.badge.critical{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.45)}.badge.high{background:rgba(249,115,22,.16);color:#fed7aa;border:1px solid rgba(249,115,22,.45)}.badge.medium{background:rgba(234,179,8,.16);color:#fef08a;border:1px solid rgba(234,179,8,.4)}.badge.low{background:rgba(56,189,248,.15);color:#bae6fd;border:1px solid rgba(56,189,248,.4)}.chip{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);font-size:.78rem}.chip.ok{color:#bbf7d0;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.1)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:rgba(13,20,32,.7)}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:#c9d8e8;background:rgba(56,189,248,.07);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.code-card{margin:14px 0;border:1px solid #1e2b41;border-radius:14px;overflow:hidden;background:#05080d}.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #1e2b41;color:var(--muted);font-size:.82rem}.code-card pre{margin:0;padding:16px;overflow:auto;color:#dbeafe;font-size:.9rem}.copy-btn{border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.1);color:#bae6fd;border-radius:8px;padding:6px 10px;cursor:pointer}.copy-btn:hover{background:rgba(56,189,248,.2)}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}.evidence{margin:0;background:#0a101a;border:1px solid var(--line);border-radius:16px;overflow:hidden}.img-open{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}.evidence img{display:block;width:100%;height:auto}.evidence figcaption{padding:12px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.evidence figcaption strong{display:block;color:var(--text);margin-bottom:2px}.finding{margin:22px 0;background:linear-gradient(180deg,rgba(17,27,42,.92),rgba(10,16,26,.92));border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.finding-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:20px;border-bottom:1px solid var(--line);background:rgba(56,189,248,.04)}.finding-id{display:inline-block;color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}.finding h3{margin:5px 0 0;font-size:1.3rem}.finding-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.finding-body{padding:20px}.kv{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);margin-bottom:10px}.kv strong{color:var(--text)}details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(7,11,18,.4)}summary{cursor:pointer;color:#dbeafe;font-weight:700}.impact-rec{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.impact-rec>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(13,20,32,.55)}.impact-rec h4{margin:0 0 8px;color:#dbeafe}.bars{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center}.bar{height:12px;background:#132033;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;border-radius:999px}.bar.critical span{background:var(--critical);width:33.33%}.bar.high span{background:var(--high);width:100%}.bar.medium span{background:var(--medium);width:33.33%}.bar.low span{background:var(--low);width:66.66%}.priority{counter-reset:p;display:grid;gap:10px}.priority div{position:relative;padding:14px 14px 14px 54px;border:1px solid var(--line);border-radius:14px;background:rgba(13,20,32,.65)}.priority div:before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(56,189,248,.14);color:#bae6fd;font-weight:800}.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,12,.9);z-index:50;padding:24px}.modal.open{display:grid}.modal img{max-width:min(96vw,1400px);max-height:86vh;border-radius:12px;border:1px solid var(--line)}.modal-cap{margin-top:10px;color:#dbeafe;text-align:center}.modal-close{position:absolute;top:18px;right:22px;border:1px solid var(--line);background:#0d1420;color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer}.back-top{position:fixed;right:20px;bottom:20px;display:none;border:1px solid rgba(56,189,248,.4);background:rgba(13,20,32,.9);color:#bae6fd;border-radius:999px;padding:10px 14px;cursor:pointer;z-index:30}.back-top.show{display:block}.menu-btn{display:none;position:fixed;left:14px;top:14px;z-index:40;border:1px solid var(--line);background:#0d1420;color:var(--text);border-radius:10px;padding:8px 12px}.note{font-size:.88rem;color:var(--muted)}@media(max-width:1080px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:45;left:0;top:0;transform:translateX(-105%);transition:transform .2s ease;width:280px}.sidebar.open{transform:none}.menu-btn{display:block}.cover{padding-top:76px}.cover-grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:1fr 1fr}}@media(max-width:720px){.cover-grid,.grid.two,.grid.three,.grid.four,.impact-rec{grid-template-columns:1fr}.finding-top{flex-direction:column}.finding-meta{justify-content:flex-start}table{min-width:560px}.content{padding-inline:16px}.cover{padding-inline:16px}.bar-row{grid-template-columns:74px 1fr 32px}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" type="button">Menu</button>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">Security Assessment</div>
+  <div class="side-title">OWASP Juice Shop<br>VAPT Report</div>
+  <nav class="nav" id="nav">
+    <a href="#executive">Executive Summary</a>
+    <a href="#overview">Assessment Overview</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#recon">Reconnaissance</a>
+    <a href="#summary">Vulnerability Summary</a>
+    <a href="#findings">Detailed Findings</a>
+    <a href="#evidence">Evidence Collection</a>
+    <a href="#risk">Risk Assessment</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+</aside>
+<main class="main">
+<header class="cover" id="top">
+  <div class="eyebrow">Vulnerability Assessment & Penetration Testing Report</div>
+  <h1>OWASP Juice Shop</h1>
+  <p>Web Application Vulnerability Assessment and Penetration Testing against an intentionally vulnerable local training instance at 127.0.0.1:3000.</p>
+  <div class="cover-grid">
+    <div class="stat"><span>Assessment Type</span><strong>Web Application VAPT</strong></div>
+    <div class="stat"><span>Assessment Date</span><strong>17 August 2026</strong></div>
+    <div class="stat"><span>Findings Identified</span><strong>7 Confirmed</strong></div>
+    <div class="stat"><span>Status</span><strong>Completed</strong></div>
+  </div>
+</header>
+<div class="content">
+<section class="section" id="executive">
+  <h2>Executive Summary</h2>
+  <p class="lead">A Web Application Vulnerability Assessment and Penetration Testing assessment was conducted against an intentionally vulnerable OWASP Juice Shop instance hosted locally on Kali Linux. Testing was restricted to the authorized laboratory target at 127.0.0.1:3000.</p>
+  <div class="grid four">
+    <div class="card"><span class="muted">Target</span><h3>127.0.0.1:3000</h3></div>
+    <div class="card"><span class="muted">Highest Severity</span><h3><span class="badge critical">Critical</span></h3></div>
+    <div class="card"><span class="muted">Risk Profile</span><h3>1 Critical / 3 High</h3></div>
+    <div class="card"><span class="muted">Overall Status</span><h3>Completed</h3></div>
+  </div>
+  <div class="callout" style="margin-top:14px">Testing covered authentication, injection, client-side scripting, access control, information disclosure, error handling, security headers, and password recovery. The most significant findings were SQL Injection, DOM Based Cross Site Scripting, Broken Access Control, and Weak Security Questions in password recovery.</div>
+</section>
+<section class="section" id="overview">
+  <h2>Assessment Overview</h2>
+  <div class="grid two">
+    <div class="table-wrap"><table><tr><th>Item</th><th>Details</th></tr><tr><td>Assessment Type</td><td>Web Application VAPT</td></tr><tr><td>Target Application</td><td>OWASP Juice Shop</td></tr><tr><td>Target Host</td><td>127.0.0.1</td></tr><tr><td>Target Port</td><td>3000</td></tr><tr><td>Protocol</td><td>HTTP</td></tr><tr><td>Testing Platform</td><td>Kali Linux</td></tr><tr><td>Deployment Method</td><td>Docker</td></tr><tr><td>Authorization</td><td>Intentionally Vulnerable Training Application</td></tr></table></div>
+    <div class="card"><h3>Scope</h3><p><strong>In scope:</strong> OWASP Juice Shop at http://127.0.0.1:3000 in the local Kali Linux laboratory.</p><p><strong>Out of scope:</strong> real-world websites, third-party systems, external infrastructure, unrelated hosts, unauthorized systems, persistence, lateral movement, and post-exploitation against external systems.</p><h3>Objectives</h3><p>Identify exposed services and endpoints, understand HTTP behavior, validate vulnerable functionality safely, capture evidence, assess severity and impact, and provide remediation recommendations.</p></div>
+  </div>
+  <h3>Tools Used</h3>
+  <div class="table-wrap"><table><tr><th>Tool</th><th>Purpose</th></tr><tr><td>Kali Linux</td><td>Security testing environment</td></tr><tr><td>Docker</td><td>Local deployment</td></tr><tr><td>OWASP Juice Shop</td><td>Intentionally vulnerable target</td></tr><tr><td>Burp Suite</td><td>HTTP interception and request analysis</td></tr><tr><td>Burp Browser</td><td>Application interaction</td></tr><tr><td>Nmap</td><td>Service identification</td></tr><tr><td>cURL</td><td>HTTP response and security header inspection</td></tr></table></div>
+</section>
+<section class="section" id="methodology">
+  <h2>Methodology</h2>
+  <div class="grid two">
+    <div>
+      <h3>Laboratory Setup</h3>
+      <div class="code-card">
+  <div class="code-head"><span>Docker availability</span><button class="copy-btn" type="button" data-copy="docker --version">Copy</button></div>
+  <pre><code>docker --version</code></pre>
+</div>
+      <div class="code-card">
+  <div class="code-head"><span>Start Juice Shop container</span><button class="copy-btn" type="button" data-copy="sudo docker run --rm -p 3000:3000 bkimminich/juice-shop">Copy</button></div>
+  <pre><code>sudo docker run --rm -p 3000:3000 bkimminich/juice-shop</code></pre>
+</div>
+      <figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/1.jpg" alt="OWASP Juice Shop Application Interface" loading="lazy" decoding="async"></button>
+  <figcaption><strong>OWASP Juice Shop Application Interface</strong><span>The intentionally vulnerable application was accessed locally at 127.0.0.1:3000.</span></figcaption>
+</figure>
+    </div>
+    <div>
+      <h3>Service Verification</h3>
+      <div class="code-card">
+  <div class="code-head"><span>Verify local listener</span><button class="copy-btn" type="button" data-copy="ss -tulpn | grep 3000">Copy</button></div>
+  <pre><code>ss -tulpn | grep 3000</code></pre>
+</div>
+      <div class="code-card">
+  <div class="code-head"><span>Inspect HTTP headers</span><button class="copy-btn" type="button" data-copy="curl -I http://127.0.0.1:3000">Copy</button></div>
+  <pre><code>curl -I http://127.0.0.1:3000</code></pre>
+</div>
+      <div class="code-card">
+  <div class="code-head"><span>Targeted service scan</span><button class="copy-btn" type="button" data-copy="nmap -sV -p 3000 127.0.0.1">Copy</button></div>
+  <pre><code>nmap -sV -p 3000 127.0.0.1</code></pre>
+</div>
+      <p class="note">A targeted Nmap scan was performed against the authorized local service; the source report does not include additional scan output beyond the command and target service details.</p>
+    </div>
+  </div>
+  <h3>Web Traffic Interception</h3>
+  <p class="lead">Burp Suite was used to observe HTTP traffic between the browser and Juice Shop. HTTP history was reviewed to identify endpoints and parameters, and Burp Suite Repeater was used to reproduce and safely modify individual requests during validation.</p>
+  <figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/2.jpg" alt="Burp Suite Traffic Interception" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Burp Suite Traffic Interception</strong><span>Burp Suite intercepted the local browser request to the Juice Shop service.</span></figcaption>
+</figure>
+</section>
+<section class="section" id="recon">
+  <h2>Reconnaissance & Information Gathering</h2>
+  <p class="lead">Initial browsing and intercepted traffic revealed authentication, product, challenge, translation, administrative API, and basket functionality.</p>
+  <figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/3.jpg" alt="Application Endpoints Interception" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Application Endpoints Interception</strong><span>HTTP history showed application endpoints during initial browsing.</span></figcaption>
+</figure>
+  <div class="grid two">
+    <div><div class="code-card">
+  <div class="code-head"><span>Login endpoint</span><button class="copy-btn" type="button" data-copy="POST /rest/user/login">Copy</button></div>
+  <pre><code>POST /rest/user/login</code></pre>
+</div></div>
+    <div><div class="code-card">
+  <div class="code-head"><span>Basket endpoint observed</span><button class="copy-btn" type="button" data-copy="GET /rest/basket/6">Copy</button></div>
+  <pre><code>GET /rest/basket/6</code></pre>
+</div></div>
+  </div>
+  <figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/6.jpg" alt="HTTP History Endpoint Identification" loading="lazy" decoding="async"></button>
+  <figcaption><strong>HTTP History Endpoint Identification</strong><span>HTTP history identified product, login, configuration, basket, and whoami requests.</span></figcaption>
+</figure>
+  <div class="callout">The exposed FTP directory was identified at <code>http://127.0.0.1:3000/ftp/</code>.</div>
+</section>
+<section class="section" id="summary">
+  <h2>Vulnerability Summary</h2>
+  <div class="table-wrap"><table><tr><th>ID</th><th>Vulnerability</th><th>Severity</th><th>Category</th><th>Status</th></tr><tr><td>V 01</td><td>SQL Injection</td><td><span class="badge critical">Critical</span></td><td>Injection</td><td>Confirmed</td></tr><tr><td>V 02</td><td>DOM Based Cross Site Scripting</td><td><span class="badge high">High</span></td><td>Client Side Injection</td><td>Confirmed</td></tr><tr><td>V 03</td><td>Broken Access Control and IDOR</td><td><span class="badge high">High</span></td><td>Access Control</td><td>Confirmed</td></tr><tr><td>V 04</td><td>Sensitive Information Exposure</td><td><span class="badge medium">Medium</span></td><td>Information Disclosure</td><td>Confirmed</td></tr><tr><td>V 05</td><td>Verbose Error Disclosure</td><td><span class="badge low">Low</span></td><td>Security Misconfiguration</td><td>Confirmed</td></tr><tr><td>V 06</td><td>Missing Content Security Policy Header</td><td><span class="badge low">Low</span></td><td>Security Configuration</td><td>Confirmed</td></tr><tr><td>V 07</td><td>Weak Security Question and Insecure Password Recovery</td><td><span class="badge high">High</span></td><td>Authentication</td><td>Confirmed</td></tr></table></div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>Severity Distribution</h3><div class="bars"><div class="bar-row"><span>Critical</span><div class="bar critical"><span></span></div><strong>1</strong></div><div class="bar-row"><span>High</span><div class="bar high"><span></span></div><strong>3</strong></div><div class="bar-row"><span>Medium</span><div class="bar medium"><span></span></div><strong>1</strong></div><div class="bar-row"><span>Low</span><div class="bar low"><span></span></div><strong>2</strong></div></div></div>
+    <div class="card"><h3>Final Finding Summary</h3><p class="muted">V 01 authentication bypass confirmed; V 02 JavaScript execution confirmed; V 03 unauthorized basket access confirmed; V 04 confidential file publicly accessible; V 05 internal framework and path information exposed; V 06 security hardening issue confirmed; V 07 password reset confirmed.</p></div>
+  </div>
+</section>
+<section class="section" id="findings">
+  <h2>Detailed Findings</h2>
+  <article class="finding" id="finding-V-01">
+  <div class="finding-top">
+    <div><span class="finding-id">V 01</span><h3>SQL Injection</h3></div>
+    <div class="finding-meta"><span class="badge critical">Critical</span><span class="chip">Injection</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>POST /rest/user/login</strong></div>
+    <p>The login endpoint accepted manipulated input in the email parameter and returned a successful authentication response.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>Test input <code>' OR 1=1--</code> changed the normal request body <code>{"email":"test@example.com","password":"test123"}</code> from a 401 Unauthorized baseline into <code>HTTP/1.1 200 OK</code> with an authentication token. Juice Shop reported the Login Admin challenge as solved.</p>
+    </details>
+    <div class="evidence-grid"><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/7.jpg" alt="Normal Login Request Construction" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Normal Login Request Construction</strong><span>Baseline login request body before manipulation.</span></figcaption>
+</figure><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/8.jpg" alt="Baseline Failed Login Response" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Baseline Failed Login Response</strong><span>Normal behavior returned 401 Unauthorized.</span></figcaption>
+</figure><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/9.jpg" alt="SQL Injection Authentication Bypass" loading="lazy" decoding="async"></button>
+  <figcaption><strong>SQL Injection Authentication Bypass</strong><span>Manipulated login request returned 200 OK and an authentication token; token is redacted.</span></figcaption>
+</figure></div>
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>Authentication bypass and unauthorized access to application functionality.</p></div>
+      <div><h4>Recommendation</h4><p>Use parameterized queries or prepared statements, enforce strict server-side input validation, avoid dynamically constructed SQL, and use least-privilege database accounts.</p></div>
+    </div>
+  </div>
+</article>
+<article class="finding" id="finding-V-02">
+  <div class="finding-top">
+    <div><span class="finding-id">V 02</span><h3>DOM Based Cross Site Scripting</h3></div>
+    <div class="finding-meta"><span class="badge high">High</span><span class="chip">Client Side Injection</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>Search functionality</strong></div>
+    <p>A DOM Based Cross Site Scripting vulnerability was identified in the Juice Shop search functionality.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>The test input <code>&lt;iframe src=&quot;javascript:alert(&#96;xss&#96;)&quot;&gt;</code> executed JavaScript and displayed an alert containing <code>xss</code>. Juice Shop reported the DOM XSS challenge as solved.</p>
+    </details>
+    <div class="evidence-grid"><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/10.jpg" alt="DOM XSS Challenge Confirmation" loading="lazy" decoding="async"></button>
+  <figcaption><strong>DOM XSS Challenge Confirmation</strong><span>Juice Shop reported DOM XSS solved after browser-side JavaScript execution.</span></figcaption>
+</figure></div>
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>Malicious JavaScript can execute in a victim browser context and perform unauthorized client-side actions.</p></div>
+      <div><h4>Recommendation</h4><p>Apply contextual output encoding, avoid unsafe DOM manipulation, validate and sanitize user-controlled input, and implement a strong Content Security Policy as defense in depth.</p></div>
+    </div>
+  </div>
+</article>
+<article class="finding" id="finding-V-03">
+  <div class="finding-top">
+    <div><span class="finding-id">V 03</span><h3>Broken Access Control and IDOR</h3></div>
+    <div class="finding-meta"><span class="badge high">High</span><span class="chip">Access Control</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>GET /rest/basket/{id}</strong></div>
+    <p>An authenticated user could change the basket identifier and retrieve another user's basket information.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>The authenticated basket request <code>GET /rest/basket/6</code> was changed to <code>GET /rest/basket/1</code>. The modified request returned <code>HTTP/1.1 200 OK</code> with <code>"id": 1</code> and <code>"UserId": 1</code>, demonstrating unauthorized access to another basket.</p>
+    </details>
+    <div class="evidence-grid"><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/4.jpg" alt="Legitimate Basket Request" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Legitimate Basket Request</strong><span>Authenticated basket request observed as GET /rest/basket/6; bearer token is redacted.</span></figcaption>
+</figure><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/5.jpg" alt="IDOR Broken Access Control Evidence" loading="lazy" decoding="async"></button>
+  <figcaption><strong>IDOR Broken Access Control Evidence</strong><span>Modified request to /rest/basket/1 returned another user's basket; bearer token is redacted.</span></figcaption>
+</figure></div>
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>Attackers may access information belonging to other users by manipulating object identifiers.</p></div>
+      <div><h4>Recommendation</h4><p>Perform server-side authorization checks for every object access, verify ownership or authorization for the requested basket, and use centralized authorization controls.</p></div>
+    </div>
+  </div>
+</article>
+<article class="finding" id="finding-V-04">
+  <div class="finding-top">
+    <div><span class="finding-id">V 04</span><h3>Sensitive Information Exposure</h3></div>
+    <div class="finding-meta"><span class="badge medium">Medium</span><span class="chip">Information Disclosure</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>http://127.0.0.1:3000/ftp/</strong></div>
+    <p>The application exposed an FTP-style directory listing that revealed multiple files, including a confidential acquisition document.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>The directory exposed <code>acquisitions.md</code>, <code>package.json.bak</code>, <code>package-lock.json.bak</code>, <code>suspicious_errors.yml</code>, and <code>incident-support.kdbx</code>. The acquisitions document was directly accessible without authentication and identified itself as confidential.</p>
+    </details>
+    <div class="evidence-grid"><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/11.jpg" alt="Exposed FTP Directory Listing" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Exposed FTP Directory Listing</strong><span>Directory listing exposed backup, error, support, and acquisition files.</span></figcaption>
+</figure><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/12.jpg" alt="Confidential Acquisitions Document" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Confidential Acquisitions Document</strong><span>The acquisitions document was publicly accessible and marked confidential.</span></figcaption>
+</figure></div>
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>Public exposure of confidential files can disclose internal business information and provide attackers with useful reconnaissance data.</p></div>
+      <div><h4>Recommendation</h4><p>Remove confidential files from publicly accessible directories, disable directory listing in production, store sensitive files outside the web document root, and review backup files before deployment.</p></div>
+    </div>
+  </div>
+</article>
+<article class="finding" id="finding-V-05">
+  <div class="finding-top">
+    <div><span class="finding-id">V 05</span><h3>Verbose Error Disclosure</h3></div>
+    <div class="finding-meta"><span class="badge low">Low</span><span class="chip">Security Misconfiguration</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>Exposed FTP functionality</strong></div>
+    <p>Verbose error information was observed when unsupported file types were requested from the exposed FTP functionality.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>The error response exposed <code>OWASP Juice Shop Express ^4.22.1</code>, an internal path similar to <code>/juice-shop/build/routes/fileServer.js</code>, Express module paths, and stack trace information.</p>
+    </details>
+    
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>Verbose errors can disclose framework versions, internal paths, and implementation details that assist attacker reconnaissance.</p></div>
+      <div><h4>Recommendation</h4><p>Disable verbose errors and stack traces in production, return generic error messages to users, and log detailed errors only on the server side.</p></div>
+    </div>
+  </div>
+</article>
+<article class="finding" id="finding-V-06">
+  <div class="finding-top">
+    <div><span class="finding-id">V 06</span><h3>Missing Content Security Policy Header</h3></div>
+    <div class="finding-meta"><span class="badge low">Low</span><span class="chip">Security Configuration</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>HTTP response headers</strong></div>
+    <p>HTTP security headers were inspected using cURL. The response included <code>X-Content-Type-Options: nosniff</code> and <code>X-Frame-Options: SAMEORIGIN</code>, but no Content Security Policy header was observed.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>The response did not contain <code>Content-Security-Policy</code>. The source report classifies this as a security hardening issue rather than independent proof of exploitability.</p>
+    </details>
+    
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>CSP provides an additional defense-in-depth layer against certain client-side attacks, including some XSS scenarios.</p></div>
+      <div><h4>Recommendation</h4><p>Implement an appropriate Content Security Policy, use a restrictive policy based on legitimate application resources, and avoid unsafe directives where possible.</p></div>
+    </div>
+  </div>
+</article>
+<article class="finding" id="finding-V-07">
+  <div class="finding-top">
+    <div><span class="finding-id">V 07</span><h3>Weak Security Question and Insecure Password Recovery</h3></div>
+    <div class="finding-meta"><span class="badge high">High</span><span class="chip">Authentication</span><span class="chip ok">Confirmed</span></div>
+  </div>
+  <div class="finding-body">
+    <div class="kv"><span>Affected component</span><strong>POST /rest/user/reset-password</strong></div>
+    <p>The password recovery mechanism for the Jim account relied on a security question whose answer could be discovered and used to complete the password reset.</p>
+    <details open>
+      <summary>Technical validation and evidence</summary>
+      <p>The reset request contained values equivalent to <code>"email": "jim@juice.sh-op"</code>, <code>"answer": "Samuel"</code>, <code>"new": "123456"</code>, and <code>"repeat": "123456"</code>. The request returned <code>HTTP/1.1 200 OK</code>, returned user account information, and showed an updated account timestamp. The password hash present in evidence is intentionally redacted.</p>
+    </details>
+    <div class="evidence-grid"><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/13.jpg" alt="Password Reset Request Construction" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Password Reset Request Construction</strong><span>Reset request values used against the password recovery endpoint.</span></figcaption>
+</figure><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/14.jpg" alt="Successful Password Reset Response" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Successful Password Reset Response</strong><span>Password reset returned 200 OK and account data; password hash is redacted.</span></figcaption>
+</figure><figure class="evidence">
+  <button class="img-open" type="button" aria-label="Open evidence image larger"><img src="./assets/15.jpg" alt="Reset Jim Password Challenge Solved" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Reset Jim Password Challenge Solved</strong><span>Juice Shop confirmed the password reset challenge was solved.</span></figcaption>
+</figure></div>
+    <div class="impact-rec">
+      <div><h4>Impact</h4><p>Weak security questions can allow attackers to reset user passwords when answers can be guessed, researched, or discovered, resulting in account takeover.</p></div>
+      <div><h4>Recommendation</h4><p>Do not rely on security questions as the primary recovery mechanism. Use secure, random, single-use, time-limited reset tokens sent through verified recovery channels, invalidate tokens after use, and apply rate limiting and monitoring.</p></div>
+    </div>
+  </div>
+</article>
+</section>
+<section class="section" id="evidence">
+  <h2>Evidence Collection</h2>
+  <div class="table-wrap"><table><tr><th>Finding</th><th>Evidence</th></tr><tr><td>V 01</td><td>Burp Repeater SQL Injection request, successful authentication response, and Login Admin challenge confirmation</td></tr><tr><td>V 02</td><td>Browser JavaScript alert and Juice Shop DOM XSS challenge confirmation</td></tr><tr><td>V 03</td><td>Basket request demonstrating access to another basket</td></tr><tr><td>V 04</td><td>FTP directory listing and confidential acquisitions document</td></tr><tr><td>V 05</td><td>Verbose 403 error page containing framework and internal path information</td></tr><tr><td>V 06</td><td>cURL response showing absence of Content Security Policy</td></tr><tr><td>V 07</td><td>Successful password reset response</td></tr></table></div>
+  <div class="callout" style="margin-top:14px">Sensitive values are redacted in the embedded evidence where authentication tokens or a password hash were visible, consistent with the source report instruction to redact authentication tokens, password hashes, and other sensitive values before publication.</div>
+</section>
+<section class="section" id="risk">
+  <h2>Risk Assessment</h2>
+  <div class="grid two">
+    <div class="table-wrap"><table><tr><th>Severity</th><th>Number of Findings</th></tr><tr><td>Critical</td><td>1</td></tr><tr><td>High</td><td>3</td></tr><tr><td>Medium</td><td>1</td></tr><tr><td>Low</td><td>2</td></tr><tr><td><strong>Total</strong></td><td><strong>7</strong></td></tr></table></div>
+    <div class="card"><h3>Highest Priority Risks</h3><p>SQL Injection presents the greatest immediate risk because authentication bypass was demonstrated. Broken Access Control presents a significant confidentiality risk because an authenticated user could access another user's basket. The password recovery weakness presents a significant account takeover risk because the security question could be answered and used to reset the account password.</p></div>
+  </div>
+</section>
+<section class="section" id="recommendations">
+  <h2>Recommendations & Remediation Priority</h2>
+  <div class="priority"><div>Remediate SQL Injection through parameterized database queries and secure input handling.</div><div>Correct Broken Access Control by enforcing server-side ownership and authorization checks for every basket request.</div><div>Replace weak security questions with secure token-based password recovery.</div><div>Remediate DOM Based XSS using safe DOM handling, contextual output encoding, and input validation.</div><div>Remove confidential files and directory listings from publicly accessible locations.</div><div>Disable verbose error information and internal stack traces.</div><div>Implement a suitable Content Security Policy and continue reviewing HTTP security headers.</div></div>
+</section>
+<section class="section" id="limitations">
+  <h2>Assessment Limitations</h2>
+  <p class="lead">The assessment was performed against a deliberately vulnerable local training application. Results represent the security posture of the configured Juice Shop instance and should not be interpreted as an assessment of a production environment.</p>
+  <p class="muted">Testing focused on selected beginner-friendly vulnerabilities and did not attempt to identify every vulnerability present in the application. No testing was performed against unauthorized external systems.</p>
+</section>
+<section class="section" id="conclusion">
+  <h2>Conclusion</h2>
+  <p class="lead">The VAPT assessment identified seven security findings across authentication, authorization, input validation, client-side security, information disclosure, error handling, and security configuration.</p>
+  <p>The most serious issue was SQL Injection in the login functionality, which allowed authentication bypass and resulted in successful completion of the Juice Shop Login Admin challenge. DOM Based XSS was successfully demonstrated through the search functionality. Broken Access Control was confirmed by changing the basket identifier and accessing another user's basket.</p>
+  <p>The assessment also identified exposure of confidential files through the FTP directory, verbose application error information, absence of a Content Security Policy header, and a weak password recovery mechanism based on a discoverable security question. All identified issues should be addressed according to severity and business impact before similar functionality is deployed in a production environment.</p>
+</section>
+</div>
+</main>
+</div>
+<div class="modal" id="modal" aria-hidden="true"><button class="modal-close" id="modalClose" type="button">Close</button><div><img id="modalImg" alt="Expanded evidence"><div class="modal-cap" id="modalCap"></div></div></div>
+<button class="back-top" id="backTop" type="button">Back to top</button>
+<script>
+(function(){
+  var sidebar=document.getElementById('sidebar'),menu=document.getElementById('menuBtn');
+  menu.addEventListener('click',function(){sidebar.classList.toggle('open')});
+  document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){sidebar.classList.remove('open')})});
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});sections.forEach(function(s){io.observe(s)})}
+  document.querySelectorAll('.copy-btn').forEach(function(btn){btn.addEventListener('click',function(){var text=btn.getAttribute('data-copy')||'';var done=function(){var old=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=old},1200)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(done)}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}})});
+  var modal=document.getElementById('modal'),mi=document.getElementById('modalImg'),mc=document.getElementById('modalCap');
+  document.querySelectorAll('.img-open').forEach(function(b){b.addEventListener('click',function(){var img=b.querySelector('img');mi.src=img.src;mi.alt=img.alt;var cap=b.parentElement.querySelector('figcaption');mc.textContent=cap?cap.innerText:'';modal.classList.add('open');modal.setAttribute('aria-hidden','false')})});
+  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');mi.removeAttribute('src')}
+  document.getElementById('modalClose').addEventListener('click',close);modal.addEventListener('click',function(e){if(e.target===modal)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var topBtn=document.getElementById('backTop');window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>700)},{passive:true});topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
